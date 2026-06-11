@@ -1,0 +1,243 @@
+/* =========================================================================
+   DAMA Store Finder — front end
+   Everything is scoped under .dama-sf so it cannot leak into / be overridden
+   by the theme or Elementor. Brand colours come from inline CSS vars.
+   ========================================================================= */
+
+.dama-sf {
+	--dama-accent: #8a1f2b;
+	--dama-bg: #e9e4dc;
+	--dama-text: #2b2b2b;
+	--dama-muted: #6f6a64;
+	--dama-line: #c9c2b8;
+	--dama-serif: "Cormorant Garamond", "EB Garamond", Georgia, "Times New Roman", serif;
+	--dama-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+	background: var(--dama-bg);
+	color: var(--dama-text);
+	font-family: var(--dama-sans);
+	padding: 10px 0 40px;
+	box-sizing: border-box;
+	width: 100%;
+}
+.dama-sf *,
+.dama-sf *::before,
+.dama-sf *::after { box-sizing: border-box; }
+
+.dama-sf .dama-sf-title {
+	font-family: var(--dama-serif);
+	font-weight: 500;
+	font-size: clamp(34px, 5vw, 58px);
+	line-height: 1.05;
+	margin: 0 0 34px;
+	color: var(--dama-text);
+	letter-spacing: .3px;
+}
+
+/* ---- layout ---- */
+.dama-sf-layout {
+	display: grid;
+	grid-template-columns: 240px 1fr;
+	gap: 40px;
+	align-items: start;
+}
+.dama-sf-colhead {
+	font-family: var(--dama-serif);
+	font-style: italic;
+	font-weight: 400;
+	font-size: 22px;
+	color: var(--dama-text);
+	margin: 0 0 14px;
+	padding-bottom: 14px;
+	border-bottom: 1px solid var(--dama-line);
+}
+
+/* ---- countries / regions ---- */
+.dama-sf-country-list { list-style: none; margin: 0; padding: 0; }
+.dama-sf-country-list > li { margin: 0; }
+
+.dama-sf .dama-sf-country,
+.dama-sf .dama-sf-region {
+	font-family: var(--dama-serif);
+	font-size: 21px;
+	line-height: 1.55;
+	color: var(--dama-text);
+	background: none;
+	border: 0;
+	padding: 4px 0;
+	margin: 0;
+	cursor: pointer;
+	text-align: left;
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	transition: color .15s ease;
+	box-shadow: none;
+	text-transform: none;
+	letter-spacing: 0;
+}
+.dama-sf .dama-sf-country:hover,
+.dama-sf .dama-sf-region:hover { color: var(--dama-accent); }
+.dama-sf .dama-sf-country.is-active,
+.dama-sf .dama-sf-region.is-active {
+	color: var(--dama-accent);
+}
+.dama-sf .dama-sf-country.is-active .dama-sf-toggle { color: var(--dama-accent); }
+
+.dama-sf-toggle { font-size: 18px; color: var(--dama-muted); line-height: 1; }
+
+.dama-sf-region-list {
+	list-style: none;
+	margin: 0 0 6px;
+	padding: 0 0 0 20px;
+	display: none;
+}
+.dama-sf-country-item.is-open .dama-sf-region-list { display: block; }
+.dama-sf .dama-sf-region { font-size: 18px; color: var(--dama-accent); }
+
+.dama-sf-enquiry {
+	margin-top: 34px;
+	font-family: var(--dama-sans);
+	font-size: 13px;
+	line-height: 1.6;
+	color: var(--dama-muted);
+}
+.dama-sf .dama-sf-enquiry a { color: var(--dama-muted); text-decoration: underline; }
+.dama-sf .dama-sf-enquiry a:hover { color: var(--dama-accent); }
+
+/* ---- main: retailers + map ---- */
+.dama-sf-main-grid {
+	display: grid;
+	grid-template-columns: 250px 1fr;
+	gap: 30px;
+	align-items: start;
+}
+.dama-sf-retailer-list {
+	max-height: 640px;
+	overflow-y: auto;
+	padding-right: 6px;
+}
+.dama-sf-retailer-list::-webkit-scrollbar { width: 6px; }
+.dama-sf-retailer-list::-webkit-scrollbar-thumb { background: var(--dama-line); border-radius: 3px; }
+
+.dama-sf-retailer {
+	padding: 4px 0 18px;
+	margin-bottom: 16px;
+	border-bottom: 1px solid transparent;
+	cursor: pointer;
+}
+.dama-sf-retailer.is-active .dama-sf-retailer-name { color: var(--dama-accent); }
+.dama-sf-retailer-name {
+	font-family: var(--dama-serif);
+	font-weight: 600;
+	font-size: 19px;
+	margin: 0 0 6px;
+	color: var(--dama-text);
+	transition: color .15s ease;
+}
+.dama-sf-retailer-line {
+	font-family: var(--dama-sans);
+	font-size: 13.5px;
+	line-height: 1.55;
+	color: var(--dama-text);
+	margin: 0;
+}
+.dama-sf-retailer-link {
+	font-family: var(--dama-sans);
+	font-size: 13.5px;
+	color: var(--dama-text);
+	text-decoration: underline;
+	display: inline-block;
+	margin-top: 4px;
+}
+.dama-sf .dama-sf-retailer-link:hover { color: var(--dama-accent); }
+.dama-sf-empty { color: var(--dama-muted); font-style: italic; font-family: var(--dama-serif); font-size: 18px; }
+
+/* ---- map ---- */
+.dama-sf-map {
+	width: 100%;
+	height: 640px;
+	background: #ddd6cb;
+}
+.dama-sf .leaflet-container {
+	font-family: var(--dama-sans);
+	background: #ddd6cb;
+}
+
+/* default (no custom image) teardrop marker */
+.dama-sf-pin {
+	width: 100%;
+	height: 100%;
+	display: block;
+}
+
+/* popup styled like the screenshot card */
+.dama-sf .leaflet-popup-content-wrapper {
+	border-radius: 0;
+	box-shadow: 0 10px 30px rgba(0,0,0,.18);
+	padding: 0;
+}
+.dama-sf .leaflet-popup-content {
+	margin: 0;
+	width: 240px !important;
+}
+.dama-sf .leaflet-popup-tip { display: none; }
+.dama-sf-popup { padding: 22px 22px 20px; }
+.dama-sf-popup-name {
+	font-family: var(--dama-sans);
+	font-weight: 700;
+	letter-spacing: .04em;
+	font-size: 13px;
+	text-transform: uppercase;
+	margin: 0 0 12px;
+	color: var(--dama-text);
+}
+.dama-sf-popup-line {
+	font-family: var(--dama-sans);
+	font-size: 13.5px;
+	line-height: 1.5;
+	margin: 0;
+	color: var(--dama-text);
+}
+.dama-sf-popup-line.gap { margin-top: 10px; }
+.dama-sf-popup a { color: var(--dama-text); text-decoration: underline; }
+.dama-sf-popup-btn {
+	display: inline-block;
+	margin-top: 16px;
+	padding: 9px 18px;
+	background: #f2dadd;
+	color: var(--dama-text) !important;
+	font-family: var(--dama-sans);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: .08em;
+	text-transform: uppercase;
+	text-decoration: none !important;
+	transition: background .15s ease;
+}
+.dama-sf-popup-btn:hover { background: var(--dama-accent); color: #fff !important; }
+
+/* cluster styling in brand colour */
+.dama-sf .marker-cluster,
+.leaflet-popup .marker-cluster { background: transparent; }
+.dama-sf .marker-cluster div {
+	background: var(--dama-accent);
+	color: #fff;
+	font-family: var(--dama-sans);
+	font-weight: 600;
+}
+.dama-sf .marker-cluster { background: rgba(138,31,43,.25); }
+
+/* ---- responsive ---- */
+@media (max-width: 1024px) {
+	.dama-sf-layout { grid-template-columns: 200px 1fr; gap: 28px; }
+	.dama-sf-main-grid { grid-template-columns: 1fr; }
+	.dama-sf-retailer-list { max-height: 280px; }
+	.dama-sf-map { height: 460px; }
+}
+@media (max-width: 700px) {
+	.dama-sf-layout { grid-template-columns: 1fr; gap: 26px; }
+	.dama-sf-map { height: 380px; }
+}
